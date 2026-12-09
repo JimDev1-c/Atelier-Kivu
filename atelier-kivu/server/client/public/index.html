@@ -73,40 +73,7 @@
             </p>
           </div>
 
-          <div class="gallery-grid">
-            <article class="gallery-card gallery-card-large">
-              <img
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeErvBoDVJW7W8nWOjbX7S-h01z5mR4ZU11QmliwKZYQRxUrVChilKanYgxDMZ36ESx_g8NA4lIyCuEgJMj6UZXQSFwzTS8cZUkO4m12t8H6DS7extkQXxmMq6fyunfC4dMto812_bvO1r1mwgJWwHX_e2uQYjYiklfp1YhKTEdWDXoui8w41WqUDi97sJd4AWVRz2UyyYrxPAp7fTkINNvlz06nT-qagl8MKD__RcEV1lTW4qxcRpLRESPKXDKfiUnyivV-pLLag"
-                alt="Paniers traditionnels tressés à la main"
-              />
-              <div class="card-caption">
-                <h3>Paniers traditionnels</h3>
-                <p>Tressage ancestral à la main</p>
-              </div>
-            </article>
-
-            <article class="gallery-card">
-              <img
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGOhNH-kzY2Ht3uytHVQimOtuQrih3CE3lSftngSRn1nb-Zqf5LQmxA4_iiOv1bxYm_C3cfJ_N2sXvRscGNww4qKGsyg3jtcDhOSYGMkVxvoQOP0f7SgqXSfPTACsxP5gxvgmMccHY0xsfekCazRl8rnBI8mZDjyjdPpGldScdGnOyQog-IrgZHb3js6Fl2Pz447MVI1b7-6lDyrONepUG4wiJtAGY4VXKPOJlL4YkH9EYdjJsW6YHFyzgqzMKKR7iE6hq6DT6HG0"
-                alt="Bijoux artisanaux en laiton et pierres semi-précieuses"
-              />
-              <div class="card-caption">
-                <h3>Bijoux</h3>
-                <p>Pierres semi-précieuses et laiton</p>
-              </div>
-            </article>
-
-            <article class="gallery-card">
-              <img
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCl47MTwC6G_YDahUnIJfcLHiIHe8ef79lDqOH1mSUzVcrnQXCIwLqYzSWdaiopco-wxdgvo0H1fVGcpUci0d0RqDuSrzxGnJP13L0Kz46Dk8zbxCTdi4-0ygFwYQCp-MEppy0Wb9nmqKae8_RplUMmdQQemh4wsNrq06g0Rd6bnc0tKgr2mYH2EiHw_90C5S6BKRYHOyhkWPF1JdNTPwisQHT539ajtASXoWGgjwNWPm9gJDLeRt2GhNHXtW9xMPhOeRjqpQe90lk"
-                alt="Écharpes en coton tissé à la main"
-              />
-              <div class="card-caption">
-                <h3>Tissus</h3>
-                <p>Motifs contemporains inspirés du patrimoine</p>
-              </div>
-            </article>
-          </div>
+          <div class="gallery-grid" id="galleryGrid" aria-live="polite"><p>Chargement des créations…</p></div>
         </div>
       </section>
 
@@ -117,22 +84,10 @@
               <p class="eyebrow">Sélection curatée</p>
               <h2>Nos coups de cœur</h2>
             </div>
-            <a class="text-link" href="#">Voir toute la boutique</a>
+            <a class="text-link" href="#best-sellers">Voir toutes les créations</a>
           </div>
 
-          <div class="product-grid">
-            <article class="product-card">
-              <img
-                src="public/vase en argile.png"
-                alt="Vase en argile signé à la main"
-              />
-              <div class="product-info">
-                <h3>Vase Argile</h3>
-                <p>Pièce unique signée</p>
-                <span> $ 120 </span>
-              </div>
-            </article>
-
+          <div class="product-grid" id="productGrid" aria-live="polite"><p>Chargement des coups de cœur…</p>
             <article class="product-card">
               <img
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGOhNH-kzY2Ht3uytHVQimOtuQrih3CE3lSftngSRn1nb-Zqf5LQmxA4_iiOv1bxYm_C3cfJ_N2sXvRscGNww4qKGsyg3jtcDhOSYGMkVxvoQOP0f7SgqXSfPTACsxP5gxvgmMccHY0xsfekCazRl8rnBI8mZDjyjdPpGldScdGnOyQog-IrgZHb3js6Fl2Pz447MVI1b7-6lDyrONepUG4wiJtAGY4VXKPOJlL4YkH9EYdjJsW6YHFyzgqzMKKR7iE6hq6DT6HG0"
@@ -206,9 +161,31 @@
               Inscrivez-vous pour découvrir nos nouvelles collections et nos invitations à des événements privés.
             </p>
           </div>
-          <form class="newsletter-form">
-            <input type="email" placeholder="Votre email" />
+          <form class="newsletter-form" id="newsletterForm">
+            <input name="email" type="email" placeholder="Votre email" required />
             <button type="submit">S'abonner</button>
+            <p class="form-feedback" role="status"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="section contact-section" id="message">
+        <div class="container contact-layout">
+          <div class="contact-intro">
+            <p class="eyebrow">Une question ?</p>
+            <h2>Écrivons la suite ensemble.</h2>
+            <p>Une question sur une création ou une commande ? Laissez-nous un message, notre atelier vous répondra.</p>
+            <a href="mailto:atelier@kivu.art">atelier@kivu.art</a>
+          </div>
+          <form class="contact-form" id="contactForm">
+            <label for="contactName">Votre nom</label>
+            <input id="contactName" name="nom" type="text" autocomplete="name" placeholder="Nom complet" required maxlength="100">
+            <label for="contactEmail">Votre e-mail</label>
+            <input id="contactEmail" name="email" type="email" autocomplete="email" placeholder="nom@exemple.com" required maxlength="150">
+            <label for="contactMessage">Votre message</label>
+            <textarea id="contactMessage" name="message" rows="5" placeholder="Comment pouvons-nous vous aider ?" required maxlength="5000"></textarea>
+            <button class="btn btn-primary" type="submit">Envoyer mon message</button>
+            <p class="contact-feedback" role="status" aria-live="polite"></p>
           </form>
         </div>
       </section>
@@ -231,6 +208,7 @@
         <div>
           <h4>Contact</h4>
           <ul>
+            <li><a href="#message">Nous écrire</a></li>
             <li><a href="mailto:atelier@kivu.art">atelier@kivu.art</a></li>
             <li><a href="tel:+243840058468">+243 84 00 58 468 </a></li>
           </ul>
@@ -290,5 +268,6 @@
     </marquee>
 
     <div id="bottom"></div>
+    <script src="public/js/app.js" defer></script>
   </body>
 </html>
