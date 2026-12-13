@@ -56,9 +56,11 @@ app.post('/api/newsletter', asyncRoute(async (req, res) => {
 }));
 
 app.post('/api/commandes', asyncRoute(async (req, res) => {
+
   const { client, lignes } = req.body || {};
   if (!client?.nom?.trim() || !emailOk(client.email) || !Array.isArray(lignes) || !lignes.length || lignes.some(x => !Number.isInteger(Number(x.produit_id)) || !Number.isInteger(Number(x.quantite)) || Number(x.quantite) < 1)) return res.status(400).json({ erreur: 'Client et lignes de commande valides requis.' });
   const db = await pool.connect();
+
   try {
     await db.query('BEGIN');
     const c = await db.query('INSERT INTO clients(nom,email,telephone) VALUES($1,$2,$3) RETURNING id', [client.nom.trim(), client.email.trim().toLowerCase(), client.telephone || null]);
@@ -68,9 +70,11 @@ app.post('/api/commandes', asyncRoute(async (req, res) => {
       if (!p.rowCount || p.rows[0].stock < Number(ligne.quantite)) throw Object.assign(new Error('Produit indisponible ou stock insuffisant.'), { status: 400 });
       const prix = Number(p.rows[0].prix), quantite = Number(ligne.quantite); total += prix * quantite; items.push({ id: p.rows[0].id, prix, quantite });
     }
+
     const order = await db.query('INSERT INTO commandes(client_id,total) VALUES($1,$2) RETURNING id,total', [c.rows[0].id, total]);
     for (const item of items) { await db.query('INSERT INTO lignes_commande(commande_id,produit_id,quantite,prix_unitaire) VALUES($1,$2,$3,$4)', [order.rows[0].id,item.id,item.quantite,item.prix]); await db.query('UPDATE produits SET stock=stock-$1 WHERE id=$2',[item.quantite,item.id]); }
     await db.query('COMMIT'); res.status(201).json({ commande: order.rows[0] });
+    
   } catch (err) { await db.query('ROLLBACK'); if (err.status) return res.status(err.status).json({ erreur: err.message }); throw err; }
   finally { db.release(); }
 }));
