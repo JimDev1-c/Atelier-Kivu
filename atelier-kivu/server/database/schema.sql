@@ -58,6 +58,6 @@ INSERT INTO produits(nom,description,prix,image_url,stock,est_vedette,est_coup_d
 ('Panier Kivu','Panier tressé à la main',95,'https://images.unsplash.com/photo-1594040226829-7f251ab46d9a?auto=format&fit=crop&w=900&q=85',8,true,true,1),
 ('Boucles Laiton','Bijou artisanal en laiton',45,'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=85',12,false,true,2),
 ('Écharpe Indigo','Coton tissé aux motifs du Kivu',65,'https://images.unsplash.com/photo-1601924994987-69e26d50dc26?auto=format&fit=crop&w=900&q=85',6,false,true,3),
-('Vase Argile','Pièce unique façonnée à la main',120,'https://https://clayelle.com/img/image2_clay-coil-vase-ideas-cl_simple-coil-bud-vase-trio.webp',4,false,true,4),
-('Sac de marché','Sac durable en fibres naturelles',55,'client/public/public/sacamain.png',10,false,false,1),
-('Cuillère sculptée','Bois travaillé par nos artisans',18,'https://example.com/cuillere.png',20,false,false,4);
+('Vase Argile','Pièce unique façonnée à la main',120,'https://clayelle.com/img/image2_clay-coil-vase-ideas-cl_simple-coil-bud-vase-trio.webp',4,false,true,4),
+('Sac de marché','Sac durable en fibres naturelles',55,'public/sac a main.png',10,false,false,1),
+('Cuillère sculptée','Bois travaillé par nos artisans',18,'public/cuillere.png',20,false,false,4);

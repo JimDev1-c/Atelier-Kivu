@@ -124,7 +124,7 @@ a {
    3. Bouton Scroll Bottom (Défilement)
    ========================================================================== */
 
-.scroll-bottom-wrapper {
+.scroll-control {
   position: fixed;
   bottom: 25px;
   right: 25px;
@@ -132,14 +132,12 @@ a {
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
-/* Cache le bouton une fois en bas de page */
-.scroll-bottom-wrapper.hidden {
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(10px);
+.scroll-control[hidden] {
+  display: none;
 }
 
-#scrollBottom {
+#scrollBottom,
+#scrollTop {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -158,13 +156,16 @@ a {
 }
 
 #scrollBottom:hover,
-#scrollBottom:focus-visible {
+#scrollBottom:focus-visible,
+#scrollTop:hover,
+#scrollTop:focus-visible {
   background-color: var(--primary);
   transform: translateY(3px);
   box-shadow: 0 6px 20px rgba(139, 74, 47, 0.35);
 }
 
-#scrollBottom:active {
+#scrollBottom:active,
+#scrollTop:active {
   transform: translateY(5px) scale(0.95);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }

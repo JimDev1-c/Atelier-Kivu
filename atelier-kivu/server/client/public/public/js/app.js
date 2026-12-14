@@ -1,4 +1,22 @@
 const API = '/api';
+
+// Affiche le raccourci adapté à la position de défilement.
+const scrollBottomControl = document.querySelector('#scrollBottomControl');
+const scrollTopControl = document.querySelector('#scrollTopControl');
+
+function updateScrollControls() {
+  const scrollableHeight =
+    document.documentElement.scrollHeight - window.innerHeight;
+  const isAtPageBottom = scrollableHeight > 0 && window.scrollY >= scrollableHeight - 24;
+
+  scrollBottomControl.hidden = window.scrollY > 40 || isAtPageBottom;
+  scrollTopControl.hidden = !isAtPageBottom;
+}
+
+window.addEventListener('scroll', updateScrollControls, { passive: true });
+window.addEventListener('resize', updateScrollControls);
+updateScrollControls();
+
 const safe = (value) => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const money = value => `${Number(value).toLocaleString('fr-FR')} $`;
 

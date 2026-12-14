@@ -15,10 +15,13 @@
   </head>
   <body>
 
-    <!-- bouton de defilement -->
-   <div class="scroll-bottom-wrapper">
-     <a href="#bottom" id="scrollBottom" aria-label="Aller en bas">↓</a>
-   </div>
+    <!-- Raccourcis de défilement, affichés selon la position dans la page. -->
+    <div class="scroll-control" id="scrollBottomControl">
+      <a href="#bottom" id="scrollBottom" aria-label="Aller en bas de la page">↓</a>
+    </div>
+    <div class="scroll-control" id="scrollTopControl" hidden>
+      <a href="#accueil" id="scrollTop" aria-label="Retourner en haut de la page">↑</a>
+    </div>
 
      <header class="site-header">
   <div class="container nav-bar">
